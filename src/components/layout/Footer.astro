@@ -1,0 +1,179 @@
+---
+import Container from "@/components/layout/Container.astro";
+import { footerNavigation } from "@/config/navigation";
+import iconTitle from "@/assets/branding/icontitle.png";
+---
+
+<footer class="site-footer">
+  <Container>
+    <div class="site-footer__panel card">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="/">
+            <img src={iconTitle.src} alt="PCN PetCareNow" width="120" height="120" />
+          </a>
+          <p>
+            La plataforma que acompaña a tutores y conecta con profesionales para
+            el bienestar de sus mascotas.
+          </p>
+          <div class="site-footer__social" aria-label="Redes sociales">
+            <a href="/contacto">IG</a>
+            <a href="/contacto">FB</a>
+            <a href="/contacto">TK</a>
+            <a href="/contacto">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Producto</h3>
+          <ul>
+            {footerNavigation.producto.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Recursos</h3>
+          <ul>
+            {footerNavigation.recursos.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Empresa</h3>
+          <ul>
+            {footerNavigation.empresa.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Descarga la app</h3>
+          <div class="site-footer__store-badges">
+            <a href="/#descargar">App Store</a>
+            <a href="/#descargar">Google Play</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="site-footer__legal">© 2026 PetCareNow. Todos los derechos reservados.</p>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 1rem 0 2.5rem;
+  }
+
+  .site-footer__panel {
+    padding: 2.25rem;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .site-footer__brand p {
+    max-width: 17rem;
+    margin: 1rem 0 1.4rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .site-footer__logo {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-footer__logo img {
+    width: auto;
+    height: 3.6rem;
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li + li {
+    margin-top: 0.8rem;
+  }
+
+  li a,
+  .site-footer__social a {
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__store-badges {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .site-footer__store-badges a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    background: var(--color-text);
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .site-footer__social {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .site-footer__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .site-footer__legal {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(229, 231, 235, 0.85);
+    color: var(--color-text-soft);
+    text-align: center;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 960px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-footer__panel {
+      padding: 1.5rem;
+    }
+
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

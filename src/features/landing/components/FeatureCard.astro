@@ -1,0 +1,83 @@
+---
+import type { FeatureCard as FeatureCardType } from "@/features/landing/types/landing.types";
+
+type Props = FeatureCardType;
+
+const { icon, title, description, tone } = Astro.props;
+---
+
+<article class="feature-card card">
+  <div class:list={["feature-card__icon", `feature-card__icon--${tone}`]} aria-hidden="true">
+    <span>{icon}</span>
+  </div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+</article>
+
+<style>
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.25rem 1.45rem 2.35rem;
+    min-height: 100%;
+    min-height: 19rem;
+  }
+
+  .feature-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 1.55rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .feature-card__icon span {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .feature-card__icon--accent {
+    color: var(--color-accent);
+    background: rgba(243, 238, 255, 0.96);
+  }
+
+  .feature-card__icon--primary {
+    color: var(--color-primary);
+    background: rgba(240, 253, 245, 0.96);
+  }
+
+  .feature-card__icon--warning {
+    color: #ef8b16;
+    background: rgba(255, 247, 230, 0.96);
+  }
+
+  .feature-card__icon--info {
+    color: var(--color-info);
+    background: rgba(234, 243, 255, 0.96);
+  }
+
+  .feature-card__icon--rose {
+    color: #f3608a;
+    background: rgba(255, 237, 244, 0.96);
+  }
+
+  h3 {
+    margin: 1.45rem 0 0.95rem;
+    font-size: 1.15rem;
+    line-height: 1.22;
+    max-width: 11rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.98rem;
+    line-height: 1.72;
+    max-width: 12rem;
+  }
+</style>

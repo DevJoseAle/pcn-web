@@ -1,0 +1,29 @@
+---
+import Container from "@/components/layout/Container.astro";
+import MarketingLayout from "@/layouts/MarketingLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { id: "happy-pets" } }];
+}
+
+const { id } = Astro.params;
+---
+
+<MarketingLayout
+  title="Perfil de clínica | PetCareNow"
+  description="Vista pública preparada para perfiles de clínicas dentro del ecosistema PCN."
+>
+  <section class="placeholder-page">
+    <Container narrow={true}>
+      <div class="placeholder-page__panel surface-panel">
+        <p class="eyebrow">Perfil público veterinario</p>
+        <h1>Ruta lista para la clínica: {id}</h1>
+        <p>
+          Dejé preparada la estructura pública futura para perfiles como
+          <code>/vet/clinica/id</code>, donde podremos mostrar información,
+          servicios, horarios y contacto sin convertirlo en software clínico.
+        </p>
+      </div>
+    </Container>
+  </section>
+</MarketingLayout>

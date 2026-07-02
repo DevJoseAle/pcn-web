@@ -1,0 +1,302 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import { mainNavigation } from "@/config/navigation";
+import appIcon from "@/assets/branding/appIcon.png";
+
+type Props = {
+  currentPath?: string;
+};
+
+const { currentPath = "/" } = Astro.props;
+---
+
+<header class="site-header">
+  <Container>
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="PetCareNow inicio">
+        <img src={appIcon.src} alt="PCN" width="52" height="52" />
+      </a>
+
+      <nav aria-label="Principal" class="site-nav">
+        {mainNavigation.map((item) => (
+          <a
+            href={item.href}
+            class:list={["site-nav__link", currentPath === item.href && "site-nav__link--active"]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="site-header__desktop-actions">
+          <Button href="/contacto" variant="secondary">Iniciar sesión</Button>
+          <Button href="/#descargar" leadingIcon="phone">Descargar la app</Button>
+        </div>
+
+        <div class="site-header__mobile-actions">
+          <Button class="site-header__mobile-download" href="/#descargar" leadingIcon="phone">
+            Descargar la app
+          </Button>
+
+          <details class="mobile-menu">
+            <summary aria-label="Abrir menú de navegación">
+              <span></span>
+              <span></span>
+              <span></span>
+            </summary>
+
+            <div class="mobile-menu__panel card">
+              <nav aria-label="Principal móvil" class="mobile-menu__nav">
+                {mainNavigation.map((item) => (
+                  <a
+                    href={item.href}
+                    class:list={[
+                      "mobile-menu__link",
+                      currentPath === item.href && "mobile-menu__link--active",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+
+              <div class="mobile-menu__actions">
+                <Button href="/contacto" variant="secondary">Iniciar sesión</Button>
+                <Button href="/#descargar" leadingIcon="phone">Descargar la app</Button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </Container>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.72);
+  }
+
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    min-height: 6.25rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand img {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.9rem;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .site-nav__link {
+    position: relative;
+    padding: 0.45rem 0 0.6rem;
+    color: var(--color-text-muted);
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .site-nav__link--active,
+  .site-nav__link:hover,
+  .site-nav__link:focus-visible {
+    color: var(--color-text);
+  }
+
+  .site-nav__link--active::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.45rem;
+    left: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary-soft), var(--color-primary));
+  }
+
+  .site-header__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    justify-self: end;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-header__desktop-actions,
+  .site-header__mobile-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .site-header__desktop-actions :global(.button),
+  .site-header__mobile-actions :global(.button) {
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  .site-header__mobile-actions {
+    display: none !important;
+  }
+
+  .site-header__desktop-actions {
+    display: inline-flex !important;
+  }
+
+  .mobile-menu {
+    position: relative;
+  }
+
+  .mobile-menu summary {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.26rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 26px rgba(20, 43, 76, 0.07);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu summary span {
+    width: 1.15rem;
+    height: 2px;
+    margin-inline: auto;
+    border-radius: 999px;
+    background: var(--color-text);
+  }
+
+  .mobile-menu[open] summary {
+    outline: 3px solid rgba(77, 176, 130, 0.18);
+    outline-offset: 3px;
+  }
+
+  .mobile-menu__panel {
+    position: absolute;
+    top: calc(100% + 0.85rem);
+    right: 0;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border-radius: 1.5rem;
+    white-space: normal;
+  }
+
+  .mobile-menu__nav {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .mobile-menu__link {
+    padding: 0.9rem 0.95rem;
+    border-radius: 1rem;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  .mobile-menu__link--active,
+  .mobile-menu__link:hover,
+  .mobile-menu__link:focus-visible {
+    background: rgba(240, 253, 245, 0.95);
+    color: var(--color-text);
+  }
+
+  .mobile-menu__actions {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .mobile-menu__actions :global(.button) {
+    width: 100%;
+  }
+
+  @media (max-width: 1240px) {
+    .site-nav {
+      gap: 1.35rem;
+    }
+
+    .site-nav__link {
+      font-size: 0.92rem;
+    }
+  }
+
+  @media (max-width: 1120px) {
+    .site-nav {
+      display: none;
+    }
+
+    .site-header__inner {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+    }
+
+    .site-header__desktop-actions {
+      display: none !important;
+    }
+
+    .site-header__mobile-actions {
+      display: inline-flex !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-header__inner {
+      min-height: 4.8rem;
+      gap: 0.9rem;
+    }
+
+    .brand img {
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 0.75rem;
+    }
+
+    .site-header__mobile-actions :global(.button),
+    .mobile-menu summary {
+      min-height: 3rem;
+      height: 3rem;
+    }
+
+    .site-header__mobile-download {
+      display: none;
+    }
+
+    .site-header__mobile-actions :global(.button) {
+      padding-inline: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import FeatureCard from "@/features/landing/components/FeatureCard.astro";
+import { featureCards } from "@/features/landing/data/landing.data";
+---
+
+<section class="section">
+  <Container>
+    <SectionHeader
+      eyebrow="Todo lo que necesitas"
+      title="El cuidado de tu mascota, más simple y completo"
+      description="PCN reúne recordatorios, organización y conexión con profesionales en una experiencia clara, tranquila y siempre a mano."
+    />
+
+    <div class="benefits-grid">
+      {featureCards.map((item) => (
+        <FeatureCard {...item} />
+      ))}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+
+  @media (max-width: 1120px) {
+    .benefits-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

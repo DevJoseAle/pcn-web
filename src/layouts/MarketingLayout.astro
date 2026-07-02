@@ -1,0 +1,40 @@
+---
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import appIcon from "@/assets/branding/appIcon.png";
+import { siteConfig } from "@/config/site";
+import "@/styles/global.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+};
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  currentPath = "/",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={appIcon.src} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={appIcon.src} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

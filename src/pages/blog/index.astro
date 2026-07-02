@@ -1,0 +1,23 @@
+---
+import Container from "@/components/layout/Container.astro";
+import MarketingLayout from "@/layouts/MarketingLayout.astro";
+---
+
+<MarketingLayout
+  title="Blog | PetCareNow"
+  description="Contenido educativo para ayudar a los tutores a cuidar mejor a sus mascotas con más confianza."
+  currentPath="/blog"
+>
+  <section class="placeholder-page">
+    <Container narrow={true}>
+      <div class="placeholder-page__panel surface-panel">
+        <p class="eyebrow">Blog</p>
+        <h1>Contenido útil para cuidar mejor</h1>
+        <p>
+          La estructura del blog ya queda contemplada para sumar guías, consejos y
+          contenido SEO útil, siempre desde una voz clara y humana.
+        </p>
+      </div>
+    </Container>
+  </section>
+</MarketingLayout>

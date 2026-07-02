@@ -1,0 +1,53 @@
+---
+import Container from "@/components/layout/Container.astro";
+import Button from "@/components/ui/Button.astro";
+---
+
+<section class="section">
+  <Container narrow={true}>
+    <div class="final-cta surface-panel">
+      <p class="eyebrow">Cuidar mejor empieza con claridad</p>
+      <h2>Una experiencia simple para tutores y una vitrina confiable para clínicas</h2>
+      <p>
+        PCN está diseñado para acompañar el bienestar de las mascotas sin volver
+        todo más complejo. Empieza hoy con la app o presenta tu veterinaria con
+        una presencia más visible y moderna.
+      </p>
+
+      <div class="final-cta__actions">
+        <Button href="#descargar">Descargar la app</Button>
+        <Button href="/para-veterinarias" variant="secondary">Unirme como clínica</Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .final-cta {
+    padding: 2.8rem 2.2rem;
+    text-align: center;
+  }
+
+  .final-cta h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+  }
+
+  .final-cta p:last-of-type {
+    max-width: 40rem;
+    margin: 1rem auto 0;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .final-cta__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.8rem;
+  }
+</style>

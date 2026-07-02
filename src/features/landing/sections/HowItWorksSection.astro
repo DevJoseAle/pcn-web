@@ -1,0 +1,46 @@
+---
+import Container from "@/components/layout/Container.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import StepCard from "@/features/landing/components/StepCard.astro";
+import { stepCards } from "@/features/landing/data/landing.data";
+---
+
+<section class="section">
+  <Container>
+    <div class="surface-panel how-it-works">
+      <SectionHeader
+        eyebrow="Así de fácil"
+        title="Empieza en 3 simples pasos"
+        description="La experiencia está pensada para que todo se sienta ligero desde el primer momento."
+      />
+
+      <div class="how-it-works__grid">
+        {stepCards.map((item, index) => (
+          <StepCard {...item} isLast={index === stepCards.length - 1} />
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .how-it-works {
+    padding: 2.2rem;
+  }
+
+  .how-it-works__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  @media (max-width: 960px) {
+    .how-it-works {
+      padding: 1.5rem;
+    }
+
+    .how-it-works__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
